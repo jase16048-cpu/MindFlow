@@ -1,0 +1,6 @@
+{
+  "name": "spindle",
+  "private": true,
+  "scripts": { "test": "node tests/smoke.js" },
+  "devDependencies": { "playwright": "^1.50.0" }
+}
