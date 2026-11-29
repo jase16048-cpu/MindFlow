@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SPINDLE — visual operating system for thinking</title>
+<meta name="description" content="SPINDLE превращает разрозненные мысли в связанную нить.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/app-shell.css">
+<link rel="stylesheet" href="css/canvas.css">
+<link rel="stylesheet" href="css/inspector.css">
+<link rel="stylesheet" href="css/overlays.css">
+<link rel="stylesheet" href="css/profile.css">
+<link rel="stylesheet" href="css/controls.css">
+<link rel="stylesheet" href="css/theme-light.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<!-- LANDING / PRODUCT STORY -->
+<div id="landing" class="landing">
+ <div class="landing-shell">
+  <aside class="landing-side">
+   <div class="logo"></div>
+   <nav class="lnav"><a href="#home" data-i18n="nav_home">Home</a><a href="#how" data-i18n="nav_how">How it works</a><a href="#why" data-i18n="nav_why">Why SPINDLE</a><a href="#" id="navSignIn" data-i18n="nav_signin">Sign in</a></nav>
+   <div class="lang-switch" id="langSwitchLanding"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+   <button type="button" class="theme-toggle" data-theme-toggle data-i18n-title="title_theme" title="Сменить тему">☀</button>
+   <div class="scroll">Scroll to<br>explore<br><b>↓</b></div>
+  </aside>
+  <main class="landing-main">
+   <div class="mobile-landing-bar">
+    <div class="logo"></div>
+    <div class="mobile-landing-actions">
+     <button type="button" class="theme-toggle" data-theme-toggle data-i18n-title="title_theme" title="Сменить тему">☀</button>
+     <div class="lang-switch" id="langSwitchMobile"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+     <button type="button" class="mobile-signin-btn" id="mobileNavSignIn" data-i18n="nav_signin">Sign in</button>
+    </div>
+   </div>
+   <section class="hero" id="home">
+    <div class="hero-copy">
+     <div class="eyebrow"><span class="dot"></span><span data-i18n="hero_eyebrow">Visualize your plans</span></div>
+     <h1 data-i18n-html="hero_h1">Turn thoughts<br>into <em>clarity</em></h1>
+     <p data-i18n="hero_p">SPINDLE — конструктор твоих мыслей. Создавай мысли, соединяй их напрямую на canvas и превращай хаос в живую карту контекста.</p>
+     <div class="hero-cta-row">
+      <button class="cta" id="signInHeroBtn"><span class="cta-label" data-i18n="cta_google">Continue with Google</span><span class="cta-arrow">↗</span></button>
+      <button class="cta workspace-cta hidden" id="workspaceBtn"><span class="cta-label" data-i18n="cta_workspace">My workspace</span><span class="cta-arrow">↗</span></button>
+     </div>
+     <div class="hero-meta"><div>✦ <span data-i18n="hero_badge">Built for nonlinear minds</span></div></div>
+    </div>
+    <div class="hero-visual" id="heroVisual">
+     <div class="orb"></div>
+     <svg class="hero-tethers" id="heroTethers" aria-hidden="true">
+      <line data-for="hn1"></line><line data-for="hn2"></line><line data-for="hn3"></line><line data-for="hn4"></line><line data-for="hn5"></line>
+     </svg>
+     <div class="hero-node hn1" data-node="idea">💡 <span class="hn-label" data-i18n="type_idea">Idea</span></div>
+     <div class="hero-node hn2" data-node="project">▣ <span class="hn-label" data-i18n="type_project">Project</span></div>
+     <div class="hero-node hn3" data-node="note">▤ <span class="hn-label" data-i18n="type_note">Note</span></div>
+     <div class="hero-node hn4" data-node="inspiration">✧ <span class="hn-label" data-i18n="hn_inspiration">Inspiration</span></div>
+     <div class="hero-node hn5" data-node="task">✓ <span class="hn-label" data-i18n="type_task">Task</span></div>
+    </div>
+   </section>
+   <section class="steps" id="how">
+    <div class="step"><div class="num">01</div><h3 data-i18n="step1_t">Capture</h3><p data-i18n="step1_p">Фиксируй мысль за секунду — без сложной структуры.</p></div>
+    <div class="step"><div class="num">02</div><h3 data-i18n="step2_t">Connect</h3><p data-i18n="step2_p">Потяни точку на одном блоке к другому и создай смысловую связь.</p></div>
+    <div class="step"><div class="num">03</div><h3 data-i18n="step3_t">Understand</h3><p data-i18n="step3_p">Смотри на идеи как на живую систему, а не как на список заметок.</p></div>
+    <div class="step"><div class="num">04</div><h3 data-i18n="step4_t">Act</h3><p data-i18n="step4_p">Превращай связанные мысли в задачи, проекты и следующие шаги.</p></div>
+   </section>
+   <section class="landing-section" id="why">
+    <h2 data-i18n-html="why_h2">Not another notes app.<br><em>Your second brain.</em></h2>
+    <p data-i18n="why_p">SPINDLE вдохновлён knowledge graphs, mindmaps и Obsidian, но ставит визуальное мышление на первое место. Текст — внутри узла. Связи — прямо на canvas. AI — поверх структуры, а не вместо неё.</p>
+    <div class="feature-grid">
+     <div class="feature"><b data-i18n="feat1_b">Visual first</b><span data-i18n="feat1_s">Создавай структуру глазами: объекты, расстояния, связи и группы.</span></div>
+     <div class="feature"><b data-i18n="feat2_b">Meaningful links</b><span data-i18n="feat2_s">Связь может объяснять отношения: related, requires, solves, inspired by.</span></div>
+     <div class="feature"><b data-i18n="feat3_b">Think with AI</b><span data-i18n="feat3_s">Локальные подсказки находят пробелы, кластеры и следующие шаги.</span></div>
+    </div>
+   </section>
+   <footer class="landing-footer"><span>© 2026 SPINDLE</span><span data-i18n="footer_tag">Think differently.</span></footer>
+  </main>
+ </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app hidden">
+ <aside class="app-side" id="appSide">
+  <button type="button" class="edge-collapse-btn side-edge-toggle" id="sideCollapseBtn" data-i18n-title="title_side_toggle" title="Toggle sidebar">‹</button>
+  <div class="app-side-scroll">
+   <button type="button" class="side-btn side-profile-btn" id="profileTabBtn" data-i18n-title="title_side_profile" title="Profile & projects">
+    <span class="side-avatar" id="sideProfileAvatar">✦</span>
+    <span class="side-label" id="sideProfileLabel" data-i18n="nav_profile">Профиль</span>
+   </button>
+   <button type="button" class="side-btn side-type-btn active" data-view="map" data-i18n-title="title_side_map" title="Current map">
+    <span class="side-ico">⌘</span><span class="side-label" data-i18n="side_map">Карта</span>
+   </button>
+   <button type="button" class="side-btn side-type-btn" data-view="idea" data-i18n-title="title_side_idea" title="Ideas">
+    <span class="side-ico">✦</span><span class="side-label" data-i18n="type_idea">Идея</span>
+   </button>
+   <button type="button" class="side-btn side-type-btn" data-view="task" data-i18n-title="title_side_task" title="Tasks">
+    <span class="side-ico">✓</span><span class="side-label" data-i18n="type_task">Задача</span>
+   </button>
+   <button type="button" class="side-btn side-type-btn" data-view="note" data-i18n-title="title_side_note" title="Notes">
+    <span class="side-ico">▤</span><span class="side-label" data-i18n="type_note">Заметка</span>
+   </button>
+   <button type="button" class="side-btn side-type-btn" data-view="person" data-i18n-title="title_side_person" title="People">
+    <span class="side-ico">♙</span><span class="side-label" data-i18n="type_person">Человек</span>
+   </button>
+
+   <div class="side-profile-panel" id="sideProfilePanel">
+    <div class="profile-email-mini" id="profileDisplayEmail">local@spindle.app</div>
+    <div class="folders-head">
+     <span class="folders-title" data-i18n="folders_title">Папки</span>
+     <button type="button" class="folder-add-btn" id="createFolderBtn" data-i18n-title="folder_new" title="New folder">＋</button>
+    </div>
+    <div class="folder-list" id="folderList"></div>
+   </div>
+
+   <div class="side-spacer"></div>
+   <button type="button" class="side-signout-btn hidden" id="signOutBtn" data-i18n-title="btn_signout" title="Sign out">
+    <span class="side-ico">↪</span><span class="side-label" data-i18n="btn_signout">Выйти</span>
+   </button>
+   <button type="button" class="side-btn" id="homeBtn" data-i18n-title="title_side_home" title="Home / welcome">
+    <span class="side-ico">⌂</span><span class="side-label" data-i18n="side_home">Главная</span>
+   </button>
+  </div>
+ </aside>
+
+ <main class="app-main">
+  <header class="topbar">
+   <button type="button" class="back-to-projects hidden" id="backProjectsBtn" data-i18n-title="title_back_profile" title="Profile">←</button>
+   <button type="button" class="to-canvas-btn hidden" id="returnCanvasBtn" data-i18n-title="title_return_canvas" title="Return to open canvas">
+    <span class="to-canvas-ico">←</span><span data-i18n="btn_back_canvas">На канвас</span>
+   </button>
+   <div class="active-project-pill hidden" id="activeProjectPill">
+    <span class="pulse-dot"></span>
+    <span class="active-project-tag" data-i18n="open_project_badge">Открытый проект</span>
+    <span class="active-project-sep">·</span>
+    <span class="active-project-title" id="activeProjectPillName">My thinking</span>
+   </div>
+   <div class="brand canvas-only-ctrl" id="canvasBrand"><span class="brand-prefix">SPINDLE / </span><input id="projectNameInput" class="project-name-input" value="My thinking" aria-label="Project name" data-i18n-ph="untitled" placeholder="Без названия"></div>
+   <div class="save-status" id="saveStatus">Saved locally</div>
+   <button type="button" class="top-btn canvas-only-ctrl" id="newBtn" data-i18n-title="tool_node" title="New node">＋</button>
+   <button type="button" class="theme-toggle" data-theme-toggle data-i18n-title="title_theme" title="Сменить тему">☀</button>
+   <div class="lang-switch" id="langSwitchApp"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+  </header>
+
+  <div class="workspace-tabs canvas-only-ctrl" id="workspaceTabs" aria-label="Open projects"></div>
+
+  <section id="profileView" class="profile-view app-view-hidden">
+   <div class="profile-main" id="profileMain"></div>
+  </section>
+
+  <div class="canvas-wrap canvas-only-ctrl" id="canvas">
+   <div class="world" id="world"><svg class="edges" id="edges"></svg><div id="nodes"></div><div id="edgeActionLayer"></div></div>
+   <div class="empty-app" id="emptyApp"><b data-i18n="empty_b">Start with a thought</b><p data-i18n="empty_p">Нажми +, создай блок и потяни одну из светящихся точек к другому блоку.</p></div>
+   <button type="button" class="canvas-ai" id="canvasAiBtn">✦ <span data-i18n="canvas_ai">Think with AI · Connect isolated</span></button><div class="canvas-help" data-i18n="canvas_help">Drag empty canvas · Scroll to move · Pinch or Ctrl/⌘ + scroll to zoom · Space+drag to pan · Ctrl/⌘+Z to undo · Drag a dot to connect</div>
+   <div class="zoom-ui"><button type="button" id="zoomOut">−</button><span id="zoomLabel">100%</span><button type="button" id="zoomIn">＋</button><button type="button" id="centerBtn">◎</button></div>
+  </div>
+ </main>
+
+ <button type="button" class="inspector-edge-btn" id="inspectorToggle" aria-label="Toggle inspector" data-i18n-title="title_inspector" title="Toggle inspector">‹</button>
+ <div class="backdrop" id="backdrop"></div>
+ <aside class="inspector" id="inspector">
+  <div class="ins-head">
+   <div class="ins-head-row"><div><h2 id="insTitle">Mindmap</h2><p id="insSub">Visual workspace</p></div><button type="button" class="close-btn" id="closeInspector">×</button></div>
+  </div>
+  <div class="ins-tools">
+   <button type="button" class="ins-tool primary" id="addNodeBtn">＋ <span data-i18n="tool_node">Node</span></button>
+   <button type="button" class="ins-tool" id="connectHintBtn">⌁ <span data-i18n="tool_connect">How to connect</span></button>
+   <button type="button" class="ins-tool" id="centerSideBtn">◎ <span data-i18n="tool_center">Center</span></button>
+   <button type="button" class="ins-tool" id="saveSideBtn">↓ <span data-i18n="tool_save">Save</span></button>
+  </div>
+  <div class="ins-body">
+   <input class="search" id="search" data-i18n-ph="search_ph" placeholder="Search your thinking…">
+   <div id="insContent"></div>
+  </div>
+ </aside>
+</div>
+
+<!-- IMAGE VIEWER -->
+<div id="imageViewer" class="image-viewer hidden" role="dialog" aria-modal="true" aria-label="Image viewer">
+ <div class="image-viewer-card">
+  <button id="imageViewerClose" class="image-viewer-close" type="button" aria-label="Close image viewer">×</button>
+  <img id="imageViewerImg" alt="Attachment preview">
+ </div>
+</div>
+
+<!-- CREATE PROJECT MODAL -->
+<input id="importFileInput" type="file" accept=".spindle,.json,application/octet-stream,application/json,*/*" hidden>
+<div id="createProjectOverlay" class="project-create-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="createProjectTitle">
+ <div class="project-create-card">
+  <div class="project-create-kicker" data-i18n="cp_kicker">NEW PROJECT</div>
+  <h2 id="createProjectTitle" data-i18n="cp_title">Создай новую карту</h2>
+  <p data-i18n="cp_p">Дай проекту название. Позже его можно изменить в верхней панели.</p>
+  <div class="project-create-field">
+   <label for="createProjectInput" data-i18n="cp_label">НАЗВАНИЕ ПРОЕКТА</label>
+   <input id="createProjectInput" class="project-create-input" type="text" maxlength="120" value="Новый проект" autocomplete="off" spellcheck="false" data-i18n-ph="cp_ph" placeholder="Например, Бизнес-план">
+   <div class="project-create-hint" data-i18n="cp_hint">До 120 символов</div>
+  </div>
+  <div class="project-create-actions">
+   <button type="button" class="cancel" id="createProjectCancel" data-i18n="cp_cancel">Отмена</button>
+   <button type="button" class="primary" id="createProjectConfirm" data-i18n="cp_create">Создать проект</button>
+  </div>
+ </div>
+</div>
+
+<!-- DELETE PROJECT MODAL -->
+<div id="deleteProjectOverlay" class="project-create-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="deleteProjectTitle">
+ <div class="project-create-card delete-project-card">
+  <div class="project-create-kicker delete-project-kicker" data-i18n="dp_kicker">DELETE PROJECT</div>
+  <h2 id="deleteProjectTitle" data-i18n="dp_title">Удалить проект?</h2>
+  <p id="deleteProjectText" data-i18n="dp_text">Проект «» будет удалён с этого устройства. Это действие нельзя отменить.</p>
+  <div class="project-create-field">
+   <div class="project-create-hint" data-i18n="dp_hint">Все узлы, связи и локальные данные этого проекта будут удалены.</div>
+  </div>
+  <div class="project-create-actions">
+   <button type="button" class="cancel" id="deleteProjectCancel" data-i18n="dp_cancel">Отмена</button>
+   <button type="button" class="primary" id="deleteProjectConfirm" data-i18n="dp_confirm">Удалить проект</button>
+  </div>
+ </div>
+</div>
+
+<!-- DELETE FOLDER MODAL -->
+<div id="deleteFolderOverlay" class="project-create-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="deleteFolderTitle">
+ <div class="project-create-card delete-project-card">
+  <div class="project-create-kicker delete-project-kicker" data-i18n="df_kicker">DELETE FOLDER</div>
+  <h2 id="deleteFolderTitle" data-i18n="df_title">Удалить папку?</h2>
+  <p id="deleteFolderText"></p>
+  <div class="project-create-field">
+   <div class="project-create-hint" data-i18n="df_hint">Папка и все проекты внутри неё будут безвозвратно удалены с этого устройства.</div>
+  </div>
+  <div class="project-create-actions">
+   <button type="button" class="cancel" id="deleteFolderCancel" data-i18n="dp_cancel">Отмена</button>
+   <button type="button" class="primary" id="deleteFolderConfirm" data-i18n="df_confirm">Удалить папку и проекты</button>
+  </div>
+ </div>
+</div>
+
+<div id="closeProjectOverlay" class="confirm-overlay hidden">
+ <div class="confirm-card">
+  <div class="eyebrow"><span class="dot"></span>Unsaved changes</div>
+  <h2 id="closeProjectTitle" data-i18n="cl_title">Save changes?</h2>
+  <p id="closeProjectText" data-i18n="cl_text">Этот проект содержит несохранённые изменения. Сохранить их перед закрытием вкладки?</p>
+  <div class="confirm-actions">
+   <button type="button" class="confirm-cancel" id="closeProjectCancel" data-i18n="cl_cancel">Отмена</button>
+   <button type="button" class="confirm-discard" id="closeProjectDiscard" data-i18n="cl_discard">Не сохранять</button>
+   <button type="button" class="confirm-save" id="closeProjectSave" data-i18n="cl_save">Сохранить и закрыть</button>
+  </div>
+ </div>
+</div>
+
+<!-- SIGN OUT MODAL -->
+<div id="signoutOverlay" class="confirm-overlay hidden">
+ <div class="confirm-card">
+  <div class="eyebrow"><span class="dot"></span>Unsaved changes</div>
+  <h2 data-i18n="so_title">Sign out?</h2>
+  <p data-i18n="so_p">У тебя есть несохранённые изменения. Сохранить все проекты перед выходом?</p>
+  <div class="confirm-actions">
+   <button type="button" class="confirm-cancel" id="signoutCancel" data-i18n="so_cancel">Отмена</button>
+   <button type="button" class="confirm-discard" id="signoutDiscard" data-i18n="so_discard">Выйти без сохранения</button>
+   <button type="button" class="confirm-save" id="signoutSave" data-i18n="so_save">Сохранить и выйти</button>
+  </div>
+ </div>
+</div>
+
+<!-- AUTH -->
+<div id="authOverlay" class="auth-overlay hidden">
+ <div class="auth-card">
+  <button type="button" class="auth-close" id="authClose">×</button>
+  <div class="eyebrow"><span class="dot"></span><span data-i18n="auth_eyebrow">Welcome to SPINDLE</span></div>
+  <h2 data-i18n="auth_h2">Войди, чтобы сохранить свои проекты</h2>
+  <p data-i18n="auth_p">Сессия сохраняется на этом устройстве. Google используется для входа, а проекты хранятся локально в прототипе.</p>
+  <div class="google-btn" id="googleSignInBtn"><span class="google-mark">G</span> <span data-i18n="cta_google">Continue with Google</span></div>
+  <p class="auth-note" data-i18n-html="auth_note">Если OAuth Client ID не настроен, вход создаст локальную демо-сессию на этом устройстве. Для настоящей Google-аутентификации укажи Client ID в конфигурации; локальный файл <b>file://</b> не является разрешённым origin для Google OAuth.</p>
+ </div>
+</div>
+
+<!-- FIRST-RUN TOUR -->
+<div id="tourOverlay" class="tour-overlay hidden">
+ <div class="tour-card">
+  <button type="button" class="tour-close" id="tourClose">×</button>
+  <div class="eyebrow"><span class="dot"></span><span data-i18n="tour_eyebrow">Quick tour</span></div>
+  <h2 id="tourTitle">Добро пожаловать в SPINDLE</h2>
+  <p id="tourText"></p>
+  <div class="tour-progress" id="tourProgress"></div>
+  <div class="tour-actions"><button type="button" class="tour-skip" id="tourSkip" data-i18n="tour_skip">Пропустить</button><button type="button" class="primary" id="tourNext">Дальше →</button></div>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="js/core/config.js"></script>
+<script src="js/core/i18n-ru.js"></script>
+<script src="js/core/i18n-en.js"></script>
+<script src="js/core/i18n.js"></script>
+<script src="js/core/theme.js"></script>
+<script src="js/core/utils.js"></script>
+<script src="js/data/folders.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/data/storage.js"></script>
+<script src="js/data/persistence.js"></script>
+<script src="js/data/undo.js"></script>
+<script src="js/data/backup.js"></script>
+<script src="js/canvas/graph.js"></script>
+<script src="js/canvas/nodes.js"></script>
+<script src="js/canvas/camera.js"></script>
+<script src="js/canvas/render.js"></script>
+<script src="js/canvas/interactions.js"></script>
+<script src="js/ui/shell.js"></script>
+<script src="js/ui/projects.js"></script>
+<script src="js/ui/auth.js"></script>
+<script src="js/ui/profile.js"></script>
+<script src="js/ui/tour.js"></script>
+<script src="js/ui/attachments.js"></script>
+<script src="js/ui/inspector.js"></script>
+<script src="js/ui/ai.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/landing.js"></script>
+<script src="js/main.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</body>
+</html>
